@@ -1,26 +1,22 @@
-import { getContext } from '../../extensions.js';
 import { renderExtensionTemplateAsync } from '../../extensions.js';
 import { characters, save_character_utility, printCharacters } from '../../../script.js';
 import { POPUP_TYPE, callGenericPopup } from '../../popup.js';
 
-export async function init() {
-    try {
-        // Create and add button to extensions menu
-        const buttonHtml = await renderExtensionTemplateAsync('find-replace', 'button');
-        const container = $('#find_replace_wand_container');
+export function init() {
+    // Create button HTML inline
+    const buttonHtml = `
+        <div id="find_replace_button" class="list-group-item flex-container flexGap5">
+            <div class="fa-solid fa-search-plus extensionsMenuExtensionButton"></div>
+            Find & Replace
+        </div>`;
 
-        if (container.length > 0) {
-            container.append(buttonHtml);
-            $(document).on('click', '#find_replace_button', async (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                await openFindReplaceDialog();
-            });
-        } else {
-            console.warn('Find and Replace: Container #find_replace_wand_container not found. Make sure it exists in wandMenu.html');
-        }
-    } catch (error) {
-        console.error('Find and Replace: Init failed:', error);
+    const container = $('#find_replace_wand_container');
+
+    if (container.length > 0) {
+        container.append(buttonHtml);
+        $('#find_replace_button').on('click', openFindReplaceDialog);
+    } else {
+        console.warn('Find and Replace: Container #find_replace_wand_container not found in wandMenu.html');
     }
 }
 
@@ -45,14 +41,16 @@ async function openFindReplaceDialog() {
         callGenericPopup(dialog, POPUP_TYPE.TEXT, '', { wide: true, large: true, allowVerticalScrolling: true });
     } catch (error) {
         console.error('Find and Replace: Failed to open dialog:', error);
-        toastr.error('Failed to open Find & Replace dialog');
+        if (typeof toastr !== 'undefined') {
+            toastr.error('Failed to open Find & Replace dialog');
+        }
     }
 }
 
 function handleFindAll(dialog) {
     const findText = dialog.find('#fr_find_input').val();
     if (!findText) {
-        toastr.warning('Please enter text to find');
+        if (typeof toastr !== 'undefined') toastr.warning('Please enter text to find');
         return;
     }
 
@@ -63,10 +61,10 @@ function handleFindAll(dialog) {
 
         const results = findInCharacters(findText, searchFields, caseSensitive, wholeWord);
         displayResults(dialog, results, findText);
-        toastr.info(`Found ${results.length} matches`);
+        if (typeof toastr !== 'undefined') toastr.info(`Found ${results.length} matches`);
     } catch (error) {
         console.error('Find and Replace: Find failed:', error);
-        toastr.error('Failed to search for text');
+        if (typeof toastr !== 'undefined') toastr.error('Failed to search for text');
     }
 }
 
@@ -75,7 +73,7 @@ function handleReplaceAll(dialog) {
     const replaceText = dialog.find('#fr_replace_input').val();
 
     if (!findText) {
-        toastr.warning('Please enter text to find');
+        if (typeof toastr !== 'undefined') toastr.warning('Please enter text to find');
         return;
     }
 
@@ -85,14 +83,16 @@ function handleReplaceAll(dialog) {
 
     try {
         const count = replaceInCharacters(findText, replaceText, searchFields, caseSensitive, wholeWord);
-        toastr.success(`Replaced ${count} occurrences`);
+        if (typeof toastr !== 'undefined') toastr.success(`Replaced ${count} occurrences`);
 
         // Refresh character display
-        printCharacters();
+        if (typeof printCharacters === 'function') {
+            printCharacters();
+        }
         handlePreview(dialog); // Update preview
     } catch (error) {
         console.error('Find and Replace: Replace failed:', error);
-        toastr.error('Failed to replace text');
+        if (typeof toastr !== 'undefined') toastr.error('Failed to replace text');
     }
 }
 
@@ -121,7 +121,7 @@ function replaceInField(dialog, fieldName) {
     const replaceText = dialog.find('#fr_replace_input').val();
 
     if (!findText) {
-        toastr.warning('Please enter text to find');
+        if (typeof toastr !== 'undefined') toastr.warning('Please enter text to find');
         return;
     }
 
@@ -130,12 +130,14 @@ function replaceInField(dialog, fieldName) {
 
     try {
         const count = replaceInCharacters(findText, replaceText, [fieldName], caseSensitive, wholeWord);
-        toastr.success(`Replaced ${count} occurrences in ${fieldName}`);
-        printCharacters();
+        if (typeof toastr !== 'undefined') toastr.success(`Replaced ${count} occurrences in ${fieldName}`);
+        if (typeof printCharacters === 'function') {
+            printCharacters();
+        }
         handlePreview(dialog); // Update preview
     } catch (error) {
         console.error(`Find and Replace: Failed to replace in ${fieldName}:`, error);
-        toastr.error(`Failed to replace in ${fieldName}`);
+        if (typeof toastr !== 'undefined') toastr.error(`Failed to replace in ${fieldName}`);
     }
 }
 
