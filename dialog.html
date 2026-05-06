@@ -1,0 +1,84 @@
+<div id="find_replace_dialog" class="find-replace-container">
+    <div class="fr-header">
+        <h2>Find and Replace</h2>
+    </div>
+
+    <!-- Search Input Section -->
+    <div class="fr-section">
+        <h3>Search Options</h3>
+        <div class="fr-input-group">
+            <label for="fr_find_input">Find:</label>
+            <input type="text" id="fr_find_input" class="fr-input" placeholder="Enter text to find...">
+        </div>
+
+        <div class="fr-input-group">
+            <label for="fr_replace_input">Replace with:</label>
+            <input type="text" id="fr_replace_input" class="fr-input" placeholder="Enter replacement text...">
+        </div>
+
+        <!-- Field Selection -->
+        <div class="fr-field-selection">
+            <label class="fr-checkbox-label">
+                <input type="checkbox" id="fr_search_description" checked>
+                Search in Description
+            </label>
+            <label class="fr-checkbox-label">
+                <input type="checkbox" id="fr_search_first_msg" checked>
+                Search in First Message
+            </label>
+            <label class="fr-checkbox-label">
+                <input type="checkbox" id="fr_search_examples" checked>
+                Search in Examples of Dialogue
+            </label>
+        </div>
+
+        <!-- Options -->
+        <div class="fr-options">
+            <label class="fr-checkbox-label">
+                <input type="checkbox" id="fr_case_sensitive">
+                Case Sensitive
+            </label>
+            <label class="fr-checkbox-label">
+                <input type="checkbox" id="fr_whole_word">
+                Whole Word Only
+            </label>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="fr-section fr-buttons">
+        <button id="fr_preview" class="fr-button fr-button-primary" title="Preview matches">
+            <span class="fa-solid fa-binoculars"></span> Preview
+        </button>
+        <button id="fr_find_all" class="fr-button fr-button-info" title="Find all matches">
+            <span class="fa-solid fa-search"></span> Find All
+        </button>
+        <button id="fr_replace_all" class="fr-button fr-button-success" title="Replace all matches in selected fields">
+            <span class="fa-solid fa-exchange"></span> Replace All
+        </button>
+    </div>
+
+    <!-- Per-Field Replacement Buttons -->
+    <div class="fr-section">
+        <h3>Replace in Specific Field</h3>
+        <div class="fr-field-buttons">
+            <button id="fr_replace_description" class="fr-button fr-button-field" title="Replace only in character description">
+                <span class="fa-solid fa-pen-to-square"></span> In Description
+            </button>
+            <button id="fr_replace_first_msg" class="fr-button fr-button-field" title="Replace only in first message">
+                <span class="fa-solid fa-comments"></span> In First Message
+            </button>
+            <button id="fr_replace_examples" class="fr-button fr-button-field" title="Replace only in examples">
+                <span class="fa-solid fa-list"></span> In Examples
+            </button>
+        </div>
+    </div>
+
+    <!-- Preview Results -->
+    <div class="fr-section">
+        <h3>Preview Results</h3>
+        <div id="fr_preview_results" class="fr-results">
+            <div class="fr-no-results">Enter search text and click Preview</div>
+        </div>
+    </div>
+</div>

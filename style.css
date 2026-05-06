@@ -1,0 +1,331 @@
+/* Find and Replace Extension Styles */
+
+.find-replace-container {
+    max-width: 100%;
+    font-size: 16px;
+}
+
+.fr-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color, #007bff);
+}
+
+.fr-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.fr-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: var(--background-color, #f8f9fa);
+    border-radius: 4px;
+}
+
+.fr-section h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Input Groups */
+.fr-input-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.fr-input-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.fr-input {
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+}
+
+.fr-input:focus {
+    outline: none;
+    border-color: var(--primary-color, #007bff);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Checkbox Styles - Touch Friendly */
+.fr-field-selection,
+.fr-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.fr-checkbox-label {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 1rem;
+}
+
+.fr-checkbox-label input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0.75rem;
+    cursor: pointer;
+    accent-color: var(--primary-color, #007bff);
+}
+
+.fr-checkbox-label:active,
+.fr-checkbox-label:hover {
+    background-color: var(--hover-background, #f0f0f0);
+}
+
+/* Buttons - Touch Friendly (larger, good spacing) */
+.fr-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+    .fr-buttons {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .fr-button {
+        flex: 1;
+    }
+}
+
+.fr-button {
+    padding: 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    min-height: 44px; /* Touch-friendly minimum height */
+}
+
+.fr-button:active {
+    transform: scale(0.98);
+}
+
+.fr-button-primary {
+    background-color: var(--primary-color, #007bff);
+    color: white;
+}
+
+.fr-button-primary:hover {
+    background-color: var(--primary-dark, #0056b3);
+}
+
+.fr-button-info {
+    background-color: var(--info-color, #0dcaf0);
+    color: white;
+}
+
+.fr-button-info:hover {
+    background-color: var(--info-dark, #0aa5cc);
+}
+
+.fr-button-success {
+    background-color: var(--success-color, #198754);
+    color: white;
+}
+
+.fr-button-success:hover {
+    background-color: var(--success-dark, #146c43);
+}
+
+/* Field-Specific Buttons */
+.fr-field-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+    .fr-field-buttons {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .fr-button-field {
+        flex: 1;
+    }
+}
+
+.fr-button-field {
+    background-color: var(--secondary-color, #6c757d);
+    color: white;
+}
+
+.fr-button-field:hover {
+    background-color: var(--secondary-dark, #5c636a);
+}
+
+/* Results Section */
+.fr-results {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 4px;
+    background-color: white;
+    padding: 1rem;
+}
+
+.fr-result-item {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    background-color: var(--background-color, #f8f9fa);
+    border-left: 4px solid var(--primary-color, #007bff);
+    border-radius: 2px;
+}
+
+.fr-result-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text-color, #333);
+}
+
+.fr-match-count {
+    display: inline-block;
+    background-color: var(--primary-color, #007bff);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.875rem;
+    margin-left: 0.5rem;
+}
+
+.fr-preview {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #666);
+    line-height: 1.4;
+}
+
+.fr-preview mark {
+    background-color: yellow;
+    color: black;
+    padding: 0 2px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.fr-no-results {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-secondary, #666);
+    font-style: italic;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 600px) {
+    .find-replace-container {
+        font-size: 14px;
+    }
+
+    .fr-section {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .fr-input {
+        padding: 0.6rem;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .fr-checkbox-label {
+        padding: 0.6rem;
+        font-size: 14px;
+    }
+
+    .fr-button {
+        padding: 0.8rem 0.5rem;
+        font-size: 14px;
+        min-height: 48px; /* Even larger for touch on mobile */
+    }
+
+    .fr-results {
+        max-height: 300px;
+    }
+
+    .fr-result-item {
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .fr-preview {
+        font-size: 0.8rem;
+    }
+}
+
+/* Landscape orientation on small devices */
+@media (max-width: 600px) and (orientation: landscape) {
+    .find-replace-container {
+        font-size: 12px;
+    }
+
+    .fr-section {
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .fr-button {
+        padding: 0.6rem;
+        font-size: 12px;
+    }
+
+    .fr-results {
+        max-height: 200px;
+    }
+}
+
+/* Dark mode support (if available) */
+@media (prefers-color-scheme: dark) {
+    .fr-section {
+        background-color: #2a2a2a;
+    }
+
+    .fr-input,
+    .fr-checkbox-label {
+        background-color: #3a3a3a;
+        color: #e0e0e0;
+    }
+
+    .fr-input::placeholder {
+        color: #999;
+    }
+
+    .fr-results {
+        background-color: #3a3a3a;
+        border-color: #555;
+    }
+
+    .fr-result-item {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+    }
+
+    .fr-preview {
+        color: #aaa;
+    }
+}
